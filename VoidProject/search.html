@@ -1,0 +1,252 @@
+<!-- search.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nebula – Results</title>
+  <style>
+    /* reset & globals */
+    * { margin:0; padding:0; box-sizing:border-box }
+    body {
+      font-family:'Segoe UI',sans-serif;
+      background:#fff; color:#202124;
+      display:flex; flex-direction:column;
+      align-items:center; padding:20px;
+    }
+
+    /* top bar */
+    .top-bar {
+      width:100%; max-width:800px;
+      text-align:center; margin-bottom:20px;
+    }
+    .logo { font-size:2.5rem; color:#242731 }
+    .logo-small { font-size:1.5rem }
+
+    /* search form */
+    #searchForm { position:relative; width:100% }
+    #searchBox {
+      width:100%; padding:12px 20px; font-size:16px;
+      border:1px solid #dfe1e5; border-radius:24px;
+      outline:none; transition:box-shadow .2s ease;
+    }
+    #searchBox:focus {
+      box-shadow:0 1px 6px rgba(32,33,36,.28);
+    }
+
+    /* suggestions */
+    .suggestions {
+      position:absolute; top:100%; left:0;
+      width:100%; background:#fff;
+      border:1px solid #dfe1e5; border-top:none;
+      z-index:10;
+    }
+    .suggestions div {
+      padding:10px 16px; cursor:pointer;
+    }
+    .suggestions div:hover {
+      background:#f1f3f4;
+    }
+
+    /* tabs */
+    .nav-tabs {
+      width:100%; max-width:800px;
+      border-bottom:1px solid #e0e0e0;
+      margin-bottom:20px;
+    }
+    .nav-tabs ul {
+      list-style:none; display:flex;
+    }
+    .nav-tabs li {
+      padding:12px 16px; margin-right:24px;
+      cursor:pointer; color:#1a73e8; font-weight:500;
+    }
+    .nav-tabs li.active,
+    .nav-tabs li:hover {
+      border-bottom:3px solid #1a73e8;
+    }
+
+    /* results container */
+    #resultsContainer {
+      width:100%; max-width:800px; margin-bottom:40px;
+    }
+
+    /* each result block */
+    .result-item {
+      border:1px solid #e0e0e0;
+      border-radius:8px; padding:16px;
+      margin:12px 0; transition:background .2s, box-shadow .2s;
+    }
+    .result-item:hover {
+      background:#f8f9fa;
+      box-shadow:0 2px 6px rgba(32,33,36,.28);
+    }
+
+    /* title, description, url */
+    .result-item-title {
+      font-size:1.25rem;
+      color:#1a0dab; text-decoration:none;
+      display:block; margin-bottom:6px;
+    }
+    .result-item-description {
+      font-size:.95rem; color:#4d5156;
+      margin-bottom:8px;
+    }
+    .result-item-url {
+      font-size:.85rem; color:#006621;
+      text-decoration:none;
+    }
+
+    .fallback-message {
+      color:#5f6368; font-style:italic; margin:20px 0;
+    }
+    .fallback-link {
+      display:block; margin:8px 0;
+      color:#1a0dab; text-decoration:none;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <h1 class="logo logo-small">Nebula 🔭</h1>
+    <form id="searchForm">
+      <input
+        type="text" id="searchBox"
+        placeholder="Search the cosmos…"
+        autocomplete="off"
+      />
+      <div id="suggestions" class="suggestions"></div>
+    </form>
+  </div>
+
+  <nav class="nav-tabs">
+    <ul>
+      <li data-tab="All" class="active">All</li>
+      <li data-tab="Images">Images</li>
+      <li data-tab="Videos">Videos</li>
+      <li data-tab="News">News</li>
+    </ul>
+  </nav>
+
+  <div id="resultsContainer"></div>
+
+  <script>
+    async function init() {
+      const res = await fetch('sites.json');
+      const trendingSites = await res.json();
+
+      const searchBox = document.getElementById('searchBox');
+      const suggestions = document.getElementById('suggestions');
+      const results = document.getElementById('resultsContainer');
+      const form = document.getElementById('searchForm');
+      const tabs = document.querySelectorAll('.nav-tabs li');
+
+      const params = new URLSearchParams(location.search);
+      let query = (params.get('q')||'').trim();
+      searchBox.value = query;
+
+      // track active tab
+      let activeTab = 'All';
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t=>t.classList.remove('active'));
+          tab.classList.add('active');
+          activeTab = tab.dataset.tab;
+          render();
+        });
+      });
+
+      searchBox.addEventListener('input', () => {
+        suggestions.innerHTML = '';
+        const term = searchBox.value.toLowerCase().trim();
+        if (!term) return;
+        trendingSites
+          .filter(s=>s.name.toLowerCase().includes(term))
+          .slice(0,5)
+          .forEach(s=> {
+            const d = document.createElement('div');
+            d.textContent = s.name;
+            d.onclick = ()=> {
+              searchBox.value = s.name;
+              suggestions.innerHTML = '';
+            };
+            suggestions.appendChild(d);
+          });
+      });
+
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const v = searchBox.value.trim();
+        if (v) window.location.href = `search.html?q=${encodeURIComponent(v)}`;
+      });
+
+      function render() {
+        results.innerHTML = '';
+        const q = searchBox.value.toLowerCase().trim();
+
+        if (activeTab==='All') {
+          if (q) {
+            const hits = trendingSites.filter(s=>
+              s.name.toLowerCase().includes(q)
+            );
+            if (hits.length) {
+              hits.forEach(s=> {
+                const block = document.createElement('div');
+                block.className = 'result-item';
+
+                const title = document.createElement('a');
+                title.className = 'result-item-title';
+                title.href = s.url;
+                title.textContent = s.name;
+                title.target = '_blank';
+                block.appendChild(title);
+
+                const desc = document.createElement('p');
+                desc.className = 'result-item-description';
+                desc.textContent = s.description;
+                block.appendChild(desc);
+
+                const url = document.createElement('a');
+                url.className = 'result-item-url';
+                url.href = s.url;
+                url.textContent = s.url;
+                url.target = '_blank';
+                block.appendChild(url);
+
+                results.appendChild(block);
+              });
+            } else {
+              const m = document.createElement('p');
+              m.className = 'fallback-message';
+              m.textContent = 'No matching results.';
+              results.appendChild(m);
+
+              const engines = [
+                { name:'Search on Google', base:'https://www.google.com/search?q=' },
+                { name:'Search on Bing', base:'https://www.bing.com/search?q=' },
+                { name:'Search on DuckDuckGo', base:'https://duckduckgo.com/?q=' }
+              ];
+              engines.forEach(e=> {
+                const a = document.createElement('a');
+                a.className = 'fallback-link';
+                a.href = e.base + encodeURIComponent(q);
+                a.textContent = e.name;
+                a.target = '_blank';
+                results.appendChild(a);
+              });
+            }
+          }
+        } else {
+          const msg = document.createElement('p');
+          msg.className = 'fallback-message';
+          msg.textContent = `No ${activeTab.toLowerCase()} results found.`;
+          results.appendChild(msg);
+        }
+      }
+
+      render();
+    }
+
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!-- bootstarp-nebula.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nebula – Results</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+</head>
+<body class="bg-light">
+  <div class="container py-4">
+    <h1 class="text-center mb-4">🔭 Nebula</h1>
+
+    <form id="searchForm" class="position-relative mb-3 mx-auto" style="max-width: 600px;">
+      <input
+        type="text"
+        id="searchBox"
+        class="form-control"
+        placeholder="Search the cosmos…"
+        autocomplete="off"
+      />
+      <div id="suggestions" class="list-group position-absolute w-100"></div>
+    </form>
+
+    <ul class="nav nav-tabs mb-3 justify-content-center" id="tabNav">
+      <li class="nav-item">
+        <a class="nav-link active" data-tab="All" href="#">All</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" data-tab="Images" href="#">Images</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" data-tab="Videos" href="#">Videos</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" data-tab="News" href="#">News</a>
+      </li>
+    </ul>
+
+    <div id="resultsContainer" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4"></div>
+  </div>
+
+  <script>
+    let trendingSites = [];
+    let activeTab = "All";
+
+    async function loadSites() {
+      const res = await fetch("sites.json");
+      const data = await res.json();
+      trendingSites = Array.isArray(data) ? data : data.websites || [];
+      initSearch();
+    }
+
+    function initSearch() {
+      const searchBox = document.getElementById("searchBox");
+      const suggestions = document.getElementById("suggestions");
+      const results = document.getElementById("resultsContainer");
+      const form = document.getElementById("searchForm");
+      const tabs = document.querySelectorAll("#tabNav .nav-link");
+
+      // read query
+      const params = new URLSearchParams(window.location.search);
+      const initialQuery = (params.get("q") || "").trim();
+      searchBox.value = initialQuery;
+      renderResults(initialQuery);
+
+      // tab click
+      tabs.forEach(tab => {
+        tab.addEventListener("click", e => {
+          e.preventDefault();
+          tabs.forEach(t => t.classList.remove("active"));
+          tab.classList.add("active");
+          activeTab = tab.dataset.tab;
+          renderResults(searchBox.value.trim());
+        });
+      });
+
+      // live suggestions
+      searchBox.addEventListener("input", () => {
+        suggestions.innerHTML = "";
+        const term = searchBox.value.trim().toLowerCase();
+        if (!term) return;
+
+        trendingSites
+          .filter(site => site.name.toLowerCase().includes(term))
+          .slice(0, 5)
+          .forEach(site => {
+            const item = document.createElement("button");
+            item.type = "button";
+            item.className = "list-group-item list-group-item-action";
+            item.textContent = site.name;
+            item.onclick = () => {
+              searchBox.value = site.name;
+              suggestions.innerHTML = "";
+              renderResults(site.name);
+            };
+            suggestions.appendChild(item);
+          });
+      });
+
+      // re-search
+      form.addEventListener("submit", e => {
+        e.preventDefault();
+        const q = searchBox.value.trim();
+        if (q) {
+          renderResults(q);
+          suggestions.innerHTML = "";
+        }
+      });
+    }
+
+    function renderResults(query) {
+      const results = document.getElementById("resultsContainer");
+      results.innerHTML = "";
+
+      if (activeTab !== "All") {
+        results.innerHTML = `
+          <div class="col-12">
+            <p class="text-muted fst-italic">No ${activeTab.toLowerCase()} results found.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const matches = trendingSites.filter(site =>
+        site.name.toLowerCase().includes(query.toLowerCase())
+      );
+
+      if (matches.length) {
+        matches.forEach(site => {
+          const col = document.createElement("div");
+          col.className = "col";
+          col.innerHTML = `
+            <div class="card h-100 shadow-sm d-flex flex-column">
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">
+                  <a href="${site.url}" target="_blank" class="text-decoration-none">
+                    ${site.name}
+                  </a>
+                </h5>
+                <p class="card-text">${site.description}</p>
+                <a href="${site.url}" target="_blank"
+                   class="text-success small mt-auto">
+                  ${site.url}
+                </a>
+              </div>
+            </div>
+          `;
+          results.appendChild(col);
+        });
+      } else {
+        results.innerHTML = `
+          <div class="col-12">
+            <p class="text-muted fst-italic">No matching results.</p>
+            <ul class="list-unstyled">
+              <li>
+                <a href="https://www.google.com/search?q=${encodeURIComponent(query)}"
+                   target="_blank">
+                  Search on Google
+                </a>
+              </li>
+              <li>
+                <a href="https://www.bing.com/search?q=${encodeURIComponent(query)}"
+                   target="_blank">
+                  Search on Bing
+                </a>
+              </li>
+              <li>
+                <a href="https://duckduckgo.com/?q=${encodeURIComponent(query)}"
+                   target="_blank">
+                  Search on DuckDuckGo
+                </a>
+              </li>
+            </ul>
+          </div>
+        `;
+      }
+    }
+
+    loadSites();
+  </script>
+</body>
+</html>

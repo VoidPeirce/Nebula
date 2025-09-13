@@ -1,0 +1,159 @@
+{
+  "websites": [
+    {
+      "name": "Google",
+      "url": "https://www.google.com",
+      "description": "Search the world's information and the web."
+    },
+    {
+      "name": "YouTube",
+      "url": "https://www.youtube.com",
+      "description": "Watch, upload and share videos with a global audience."
+    },
+    {
+      "name": "Wikipedia",
+      "url": "https://www.wikipedia.org",
+      "description": "A free online encyclopedia, created and edited by volunteers around the world."
+    },
+    {
+      "name": "GitHub",
+      "url": "https://github.com",
+      "description": "Host and review code, manage projects, and build software alongside millions of developers."
+    },
+    {
+      "name": "Stack Overflow",
+      "url": "https://stackoverflow.com",
+      "description": "Where developers learn, share, and build careers through Q&A."
+    },
+    {
+      "name": "Reddit",
+      "url": "https://www.reddit.com",
+      "description": "The front page of the internet—find communities, news, and conversations."
+    },
+    {
+      "name": "MDN Web Docs",
+      "url": "https://developer.mozilla.org",
+      "description": "Resources for developers, by developers—HTML, CSS, and JavaScript documentation."
+    },
+    {
+      "name": "CodePen",
+      "url": "https://codepen.io",
+      "description": "An online code editor and community for front-end developers to showcase and test snippets."
+    },
+    {
+      "name": "Hacker News",
+      "url": "https://news.ycombinator.com",
+      "description": "Social news for tech enthusiasts, run by Y Combinator."
+    },
+    {
+      "name": "Twitter",
+      "url": "https://twitter.com",
+      "description": "Real-time updates and conversations from people around the world."
+    },
+    {
+      "name": "Facebook",
+      "url": "https://www.facebook.com",
+      "description": "Connect with friends, family, and communities online."
+    },
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com",
+      "description": "Share photos, videos, and stories with your followers."
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com",
+      "description": "Professional networking platform for career development and recruiting."
+    },
+    {
+      "name": "Amazon",
+      "url": "https://www.amazon.com",
+      "description": "Online marketplace for everything from books to electronics."
+    },
+    {
+      "name": "eBay",
+      "url": "https://www.ebay.com",
+      "description": "Buy and sell new or used items, auctions, and fixed-price listings."
+    },
+    {
+      "name": "Netflix",
+      "url": "https://www.netflix.com",
+      "description": "Stream movies, TV shows, documentaries, and more."
+    },
+    {
+      "name": "Spotify",
+      "url": "https://www.spotify.com",
+      "description": "Listen to millions of songs, podcasts, and playlists."
+    },
+    {
+      "name": "Medium",
+      "url": "https://medium.com",
+      "description": "Online publishing platform for articles, stories, and ideas."
+    },
+    {
+      "name": "Twitch",
+      "url": "https://www.twitch.tv",
+      "description": "Live streaming for gamers, creatives, and IRL content."
+    },
+    {
+      "name": "Pinterest",
+      "url": "https://www.pinterest.com",
+      "description": "Discover and save creative ideas for every project and interest."
+    },
+    {
+      "name": "Stack Exchange",
+      "url": "https://stackexchange.com",
+      "description": "A network of question-and-answer sites on diverse topics."
+    },
+    {
+      "name": "Dev.to",
+      "url": "https://dev.to",
+      "description": "Community of software developers sharing articles and tutorials."
+    },
+    {
+      "name": "Coursera",
+      "url": "https://www.coursera.org",
+      "description": "Online courses and degrees from top universities and companies."
+    },
+    {
+      "name": "Udemy",
+      "url": "https://www.udemy.com",
+      "description": "Marketplace for learning and teaching online courses."
+    },
+    {
+      "name": "Khan Academy",
+      "url": "https://www.khanacademy.org",
+      "description": "Free educational resources and videos for students and teachers."
+    },
+    {
+      "name": "GitLab",
+      "url": "https://gitlab.com",
+      "description": "DevOps platform to collaborate on code, CI/CD, and project management."
+    },
+    {
+      "name": "Minecraft Classic",
+      "url": "https://classic.minecraft.net",
+      "description": "Play the original Minecraft Classic game in your browser."
+    },
+    {
+      "name": "EaglerCraft",
+      "url": "https://eaglercraft.org",
+      "description": "Open-source, browser-based clone of Minecraft Classic."
+    },
+    {
+      "name": "Agar.io",
+      "url": "https://agar.io",
+      "description": "Online action game where players control a cell to eat others."
+    },
+    {
+      "name": "Slither.io",
+      "url": "https://slither.io",
+      "description": "Snake-like multiplayer game where you compete for size."
+    },
+    {
+      "name": "Internet Arcade",
+      "url": "https://archive.org/details/internetarcade",
+      "description": "Play hundreds of classic arcade games in your browser."
+    }
+  ]
+}

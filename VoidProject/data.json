@@ -1,0 +1,32 @@
+[
+  {
+    "title": "YouTube",
+    "description": "Watch and share videos from around the world.",
+    "url": "https://www.youtube.com"
+  },
+  {
+    "title": "Wikipedia",
+    "description": "Free encyclopedia with millions of articles.",
+    "url": "https://www.wikipedia.org"
+  },
+  {
+    "title": "GitHub",
+    "description": "Code hosting platform for version control and collaboration.",
+    "url": "https://github.com"
+  },
+  {
+    "title": "Stack Overflow",
+    "description": "Q&A site for programmers and developers.",
+    "url": "https://stackoverflow.com"
+  },
+  {
+    "title": "Reddit",
+    "description": "Community-based discussion and content sharing.",
+    "url": "https://www.reddit.com"
+  },
+  {
+    "title": "CPS Counter",
+    "description": "Test your click speed with a cosmic reflex challenge.",
+    "url": "cps.html"
+  }
+]
